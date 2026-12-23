@@ -186,8 +186,8 @@ footer {
   <p class="hero-sub">La mise en demeure en droit français : procédure, effets et bonnes pratiques.</p>
   <div class="hero-meta">
     <span class="hero-chip">🎬 Vidéo de formation</span>
-    <span class="hero-chip">⏱ 5 min 10 s</span>
-    <span class="hero-chip">📐 720p HD · ST FR · 0,90×</span>
+    <span class="hero-chip">⏱ 3 min 18 s</span>
+    <span class="hero-chip">📐 720p HD · ST FR</span>
   </div>
 </header>
 
@@ -198,15 +198,18 @@ footer {
     <div class="player-info">
       <span class="player-title">La mise en demeure en droit français : procédure, effets et bonnes pratiques</span>
       <div class="player-badges">
-        <span class="pbadge dur">⏱ 5 min 10 s</span>
+        <span class="pbadge dur">⏱ 3 min 18 s</span>
         <span class="pbadge res">📐 720p</span>
         <span class="pbadge mod">📚 La mise en demeure</span>
       </div>
     </div>
 
     <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:#000;">
-      <!-- Le div sera remplacé par l'iframe par l'API YouTube -->
-      <div id="player" style="position:absolute;top:0;left:0;width:100%;height:100%;"></div>
+      <video controls preload="metadata" playsinline style="position:absolute;top:0;left:0;width:100%;height:100%;">
+        <source src="recouvrement_mooc1_s1_capsule.mp4" type="video/mp4">
+        <track kind="subtitles" src="recouvrement_mooc1_s1_capsule.vtt" srclang="fr" label="Français">
+        Votre navigateur ne peut pas lire cette vidéo. <a href="recouvrement_mooc1_s1_capsule.mp4" style="color:#7dd3fc;">Ouvrir la vidéo</a>.
+      </video>
     </div>
 
   </div>
@@ -222,51 +225,6 @@ footer {
     Document de travail pédagogique.
   </div>
 </footer>
-
-<!-- ===========================================================
-     API YouTube iFrame — pour forcer la vitesse et les sous-titres
-     =========================================================== -->
-<script>
-  // 1) Chargement asynchrone de l'API YouTube
-  var tag = document.createElement('script');
-  tag.src = "https://www.youtube.com/iframe_api";
-  var firstScriptTag = document.getElementsByTagName('script')[0];
-  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-
-  // 2) Création du lecteur quand l'API est prête
-  var player;
-  function onYouTubeIframeAPIReady() {
-    player = new YT.Player('player', {
-      videoId: 'loE-ewjcNcU',
-      playerVars: {
-        'cc_load_policy': 1,    // Active l'affichage des sous-titres
-        'cc_lang_pref':  'fr',  // Sous-titres préférés en français
-        'hl':            'fr',  // Interface en français
-        'rel':           0,     // Pas de vidéos suggérées d'autres chaînes
-        'modestbranding':1      // Branding YouTube minimal
-      },
-      events: {
-        'onReady': onPlayerReady,
-        'onStateChange': onPlayerStateChange
-      }
-    });
-  }
-
-  // 3) Quand le lecteur est prêt : on règle la vitesse à 0,90×
-  function onPlayerReady(event) {
-    event.target.setPlaybackRate(0.90);
-  }
-
-  // 4) Sécurité : si l'utilisateur change la vitesse, on la remet
-  //    (Optionnel — à retirer si vous voulez laisser le choix à l'apprenant)
-  function onPlayerStateChange(event) {
-    if (event.data === YT.PlayerState.PLAYING) {
-      if (player.getPlaybackRate() !== 0.90) {
-        player.setPlaybackRate(0.90);
-      }
-    }
-  }
-</script>
 
 </body>
 </html>
